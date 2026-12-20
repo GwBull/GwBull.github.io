@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gwbull</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      text-align: center;
+    }
+    h1 { font-size: 3rem; margin: 0; }
+    p { opacity: 0.8; }
+    button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background: white;
+      color: #2a5298;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <h1>Hi, I'm Gwbull 👋</h1>
+    <p>Welcome to my website. It's working!</p>
+    <button onclick="clicked()">Click me</button>
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    let count = 0;
+    function clicked() {
+      count++;
+      document.getElementById("msg").textContent = "You clicked " + count + " times 🎉";
+    }
+  </script>
+</body>
+</html>

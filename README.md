@@ -1,1 +1,0 @@
-# GwBull.github.io
