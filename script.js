@@ -178,8 +178,14 @@ if (rain && !reduceMotion) {
   const size = 16;
   // use the current page's theme colours
   const css = getComputedStyle(document.body);
-  const colour = `rgb(${css.getPropertyValue("--a-rgb").trim()})`;
-  const fade = css.getPropertyValue("--bg").trim() + "1f"; // background colour at ~12% opacity
+  const rgb = css.getPropertyValue("--a-rgb").trim() || "57, 255, 138"; // falls back to green
+  const colour = `rgb(${rgb})`;
+  // bright tip on each stream for the coloured pages (the home page keeps its original look)
+  const head = /theme-/.test(document.body.className)
+    ? `rgb(${rgb.split(",").map(v => Math.round(Number(v) + (255 - Number(v)) * 0.65)).join(",")})`
+    : colour;
+  const bg = css.getPropertyValue("--bg").trim();
+  const fade = /^#[0-9a-f]{6}$/i.test(bg) ? bg + "1f" : "rgba(0, 0, 0, 0.12)"; // background colour at ~12% opacity
   let cols = [];
   const resize = () => {
     rain.width = window.innerWidth;
@@ -195,10 +201,16 @@ if (rain && !reduceMotion) {
     last = t;
     ctx.fillStyle = fade;
     ctx.fillRect(0, 0, rain.width, rain.height);
-    ctx.fillStyle = colour;
     ctx.font = `${size}px "JetBrains Mono", monospace`;
     cols.forEach((y, i) => {
-      ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * size, y * size);
+      const ch = () => chars[Math.floor(Math.random() * chars.length)];
+      // repaint the previous tip in the normal colour, then draw a bright new tip
+      if (head !== colour) {
+        ctx.fillStyle = colour;
+        ctx.fillText(ch(), i * size, (y - 1) * size);
+      }
+      ctx.fillStyle = head;
+      ctx.fillText(ch(), i * size, y * size);
       cols[i] = y * size > rain.height && Math.random() > 0.975 ? 0 : y + 1;
     });
   };
