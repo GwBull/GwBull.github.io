@@ -40,12 +40,19 @@
       </div>
     </header>
 
+    <section class="terminal-section">
+      <div class="terminal reveal" id="terminal">
+        <div class="bar"><i></i><i></i><i></i><span class="title">george@soc-lab: ~</span><button class="replay" type="button">↻ replay</button></div>
+        <div class="screen" aria-label="Animated terminal showing my certifications and projects"></div>
+      </div>
+    </section>
+
     <section>
       <div class="stats">
-        <div class="stat reveal"><div class="num gradient" data-count="5">5</div><div class="label">Certifications earned</div></div>
-        <div class="stat reveal"><div class="num gradient" data-count="4">4</div><div class="label">Project repos</div></div>
-        <div class="stat reveal"><div class="num gradient" data-count="9">9</div><div class="label">Projects built</div></div>
-        <div class="stat reveal"><div class="num gradient" data-count="2028" data-from="2000">2028</div><div class="label">Expected graduation</div></div>
+        <div class="stat c-green reveal"><div class="num" data-count="5">5</div><div class="label">Certifications earned</div></div>
+        <div class="stat c-teal reveal"><div class="num" data-count="4">4</div><div class="label">Project repos</div></div>
+        <div class="stat c-blue reveal"><div class="num" data-count="9">9</div><div class="label">Projects built</div></div>
+        <div class="stat c-purple reveal"><div class="num" data-count="2028" data-from="2000">2028</div><div class="label">Expected graduation</div></div>
       </div>
     </section>
 
@@ -55,16 +62,18 @@
         <a class="more" href="projects.html">See all projects →</a>
       </div>
       <div class="grid">
-        <div class="card reveal">
+        <div class="card c-green reveal">
           <div class="card-icon">🛡️</div>
+          <div class="kicker">Detection engineering</div>
           <h3><a href="https://github.com/GwBull/Home-SOC-Lab-Wazuh" target="_blank" rel="noopener">Home SOC Lab – Wazuh</a></h3>
           <p>A home-built SOC lab where I attack a monitored Ubuntu endpoint from Kali Linux and detect each stage in Wazuh, with custom rules mapped to MITRE ATT&amp;CK.</p>
           <div class="spacer"></div>
           <div class="tags"><span class="tag">Wazuh</span><span class="tag">Kali Linux</span><span class="tag">MITRE ATT&amp;CK</span></div>
           <a class="repo-link" href="https://github.com/GwBull/Home-SOC-Lab-Wazuh" target="_blank" rel="noopener">View on GitHub →</a>
         </div>
-        <div class="card reveal">
+        <div class="card c-teal reveal">
           <div class="card-icon">📡</div>
+          <div class="kicker">Security tooling</div>
           <h3><a href="https://github.com/GwBull/Network-CLI-Toolkit" target="_blank" rel="noopener">Network CLI Toolkit</a><span class="badge">In progress</span></h3>
           <p>A command-line network toolkit in Python with a packet sniffer (scapy) and a port scanner (sockets), with a network scanner coming next.</p>
           <div class="spacer"></div>

@@ -12,8 +12,11 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   const io = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        io.unobserve(entry.target);
+        const el = entry.target;
+        el.classList.add("in");
+        io.unobserve(el);
+        // once it has faded in, drop the reveal classes so hover effects (lift, glow) work normally
+        el.addEventListener("transitionend", () => el.classList.remove("reveal", "in"), { once: true });
       }
     });
   }, { threshold: 0.12 });
@@ -111,7 +114,7 @@ if (term) {
       [["out", "Port 443  (HTTPS)   closed"]],
       [["ok", "Done!"]]
     ] },
-    { cmd: "wazuh alerts --latest 2", out: [
+    { cmd: "tail -n 2 /var/ossec/logs/alerts/alerts.log", out: [
       [["red", "ALERT "], ["out", "SSH brute force attempt detected  [MITRE T1110]"]],
       [["red", "ALERT "], ["out", "Log tampering on monitored host   [MITRE T1070]"]]
     ] },
