@@ -268,6 +268,10 @@ a.cert:hover { border-color: var(--c); transform: translateY(-4px); text-decorat
 .tools { display: flex; flex-wrap: wrap; gap: 10px; }
 .tools img { height: 30px; border-radius: 6px; transition: transform .15s; }
 .tools img:hover { transform: translateY(-2px); }
+.tool-groups { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+.tool-group { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; backdrop-filter: blur(6px); }
+.tool-group h3 { font-size: .95rem; margin-bottom: 14px; color: var(--accent); font-family: var(--mono); letter-spacing: .02em; }
+@media (max-width: 640px) { .tool-groups { grid-template-columns: 1fr; } }
 
 /* Call to action */
 .cta {
