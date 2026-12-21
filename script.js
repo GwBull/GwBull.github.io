@@ -169,3 +169,34 @@ if (term) {
     tio.observe(term);
   }
 }
+
+// Faint "digital rain" of falling code behind every page
+const rain = document.getElementById("rain");
+if (rain && !reduceMotion) {
+  const ctx = rain.getContext("2d");
+  const chars = "01アイウエオカキクケコサシスセソ0123456789ABCDEF<>/{}$#";
+  const size = 16;
+  let cols = [];
+  const resize = () => {
+    rain.width = window.innerWidth;
+    rain.height = window.innerHeight;
+    cols = Array.from({ length: Math.ceil(rain.width / size) }, () => Math.random() * -50);
+  };
+  resize();
+  window.addEventListener("resize", resize);
+  let last = 0;
+  const draw = t => {
+    requestAnimationFrame(draw);
+    if (t - last < 60) return; // about 16 frames a second keeps it calm and light on the CPU
+    last = t;
+    ctx.fillStyle = "rgba(5, 10, 7, 0.12)";
+    ctx.fillRect(0, 0, rain.width, rain.height);
+    ctx.fillStyle = "#39ff8a";
+    ctx.font = `${size}px "JetBrains Mono", monospace`;
+    cols.forEach((y, i) => {
+      ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * size, y * size);
+      cols[i] = y * size > rain.height && Math.random() > 0.975 ? 0 : y + 1;
+    });
+  };
+  requestAnimationFrame(draw);
+}
