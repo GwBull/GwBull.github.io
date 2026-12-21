@@ -23,7 +23,7 @@
   --radius: 14px;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: #000; }
+html { scroll-behavior: smooth; }
 body {
   /* worked out here (not in :root) so each page's theme class changes them */
   --accent: rgb(var(--a-rgb));
@@ -43,6 +43,7 @@ body {
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
   position: relative;
+  isolation: isolate;
   overflow-x: hidden;
 }
 /* Background: soft glows + faint grid */
