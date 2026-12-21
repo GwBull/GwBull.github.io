@@ -2,9 +2,9 @@
 
 :root {
   /* Default theme (home page): cyber black + neon green. Other pages override these on <body>. */
-  --a-rgb: var(--a-rgb);      /* main colour */
-  --a2-rgb: var(--a2-rgb);     /* second colour */
-  --tint-rgb: var(--tint-rgb);  /* light tint for borders */
+  --a-rgb: 57, 255, 138;      /* main colour */
+  --a2-rgb: 166, 255, 77;     /* second colour */
+  --tint-rgb: 150, 255, 190;  /* light tint for borders */
   --panel-rgb: 12, 32, 20;
   --nav-rgb: 5, 12, 8;
   --term-rgb: 2, 8, 4;
