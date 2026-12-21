@@ -357,7 +357,7 @@ footer .links a:hover { color: var(--text); text-decoration: none; }
 }
 
 /* Cyber extras */
-#rain { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .14; }
+#rain { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: var(--rain-opacity, .14); }
 .scanlines {
   position: fixed; inset: 0; z-index: 50; pointer-events: none;
   background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px);
@@ -369,6 +369,7 @@ nav { border-bottom-color: rgba(var(--a-rgb), .2); }
 
 /* Page colour themes (set with a class on <body>) */
 body.theme-purple {   /* Certifications: purple + gold */
+  --rain-opacity: .3;  /* darker colours need a stronger rain to show as clearly as green */
   --a-rgb: 191, 90, 255; --a2-rgb: 255, 210, 63; --tint-rgb: 220, 190, 255;
   --panel-rgb: 28, 16, 46; --nav-rgb: 10, 6, 18; --term-rgb: 6, 3, 10;
   --bg: #0a0612; --bg-2: #170c26; --bg-bottom: #06030b;
@@ -376,6 +377,7 @@ body.theme-purple {   /* Certifications: purple + gold */
   --btn-2: #9b3dff; --btn-text: #12051f; --tag-text: #ecd9ff;
 }
 body.theme-blue {     /* Projects: electric blue + magenta */
+  --rain-opacity: .24;  /* darker colours need a stronger rain to show as clearly as green */
   --a-rgb: 0, 200, 255; --a2-rgb: 255, 61, 200; --tint-rgb: 170, 225, 255;
   --panel-rgb: 10, 26, 46; --nav-rgb: 4, 9, 16; --term-rgb: 2, 5, 10;
   --bg: #04080f; --bg-2: #08162a; --bg-bottom: #02050a;
@@ -383,6 +385,7 @@ body.theme-blue {     /* Projects: electric blue + magenta */
   --btn-2: #0090ff; --btn-text: #021020; --tag-text: #d2efff;
 }
 body.theme-amber {    /* Contact */
+  --rain-opacity: .2;  /* darker colours need a stronger rain to show as clearly as green */
   --a-rgb: 255, 170, 40; --a2-rgb: 255, 94, 58; --tint-rgb: 255, 215, 170;
   --panel-rgb: 40, 24, 10; --nav-rgb: 13, 8, 4; --term-rgb: 8, 5, 2;
   --bg: #0d0804; --bg-2: #1f1206; --bg-bottom: #080502;
