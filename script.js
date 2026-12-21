@@ -176,6 +176,10 @@ if (rain && !reduceMotion) {
   const ctx = rain.getContext("2d");
   const chars = "01アイウエオカキクケコサシスセソ0123456789ABCDEF<>/{}$#";
   const size = 16;
+  // use the current page's theme colours
+  const css = getComputedStyle(document.body);
+  const colour = `rgb(${css.getPropertyValue("--a-rgb").trim()})`;
+  const fade = css.getPropertyValue("--bg").trim() + "1f"; // background colour at ~12% opacity
   let cols = [];
   const resize = () => {
     rain.width = window.innerWidth;
@@ -189,9 +193,9 @@ if (rain && !reduceMotion) {
     requestAnimationFrame(draw);
     if (t - last < 60) return; // about 16 frames a second keeps it calm and light on the CPU
     last = t;
-    ctx.fillStyle = "rgba(5, 10, 7, 0.12)";
+    ctx.fillStyle = fade;
     ctx.fillRect(0, 0, rain.width, rain.height);
-    ctx.fillStyle = "#39ff8a";
+    ctx.fillStyle = colour;
     ctx.font = `${size}px "JetBrains Mono", monospace`;
     cols.forEach((y, i) => {
       ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * size, y * size);
