@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>George Bull · Cybersecurity Portfolio</title>
   <meta name="description" content="George Bull: cybersecurity student at MSU Denver. Certifications, SOC lab and programming projects.">
+  <meta name="theme-color" content="#0a0e14">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/186520665?v=4">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <nav>
     <div class="wrap">
-      <a class="brand" href="index.html">George Bull</a>
+      <a class="brand" href="index.html">george<span>.bull</span></a>
       <a class="active" href="index.html">Home</a>
       <a href="projects.html">Projects</a>
       <a href="certifications.html">Certifications</a>
@@ -21,76 +23,87 @@
 
   <main class="wrap">
     <header class="hero">
-      <img src="https://avatars.githubusercontent.com/u/186520665?v=4" alt="George Bull">
-      <div>
-        <h1>Hello, I'm George 👋</h1>
-        <div class="tagline">Cybersecurity Student · Denver, CO</div>
-        <p>I'm a Cybersecurity student at Metropolitan State University of Denver with a Minor in Computer Science and Computer Information Systems (expected graduation: Spring 2028). Feel free to connect with me and browse my projects!</p>
+      <div class="avatar reveal">
+        <img src="https://avatars.githubusercontent.com/u/186520665?v=4" alt="George Bull">
+        <span class="status" title="Open to opportunities"></span>
+      </div>
+      <div class="hero-text reveal">
+        <div class="prompt"><span class="path">~/portfolio</span> $ whoami</div>
+        <h1>Hi, I'm <span class="gradient">George Bull</span></h1>
+        <div class="typed-line">&gt; <span id="typed" data-roles='["Cybersecurity Student","Blue Team Defender","SOC Analyst in Training","Python Developer"]'></span><span class="caret"></span></div>
+        <p>I'm studying Cybersecurity at Metropolitan State University of Denver, with a Minor in Computer Science and Computer Information Systems (expected graduation: Spring 2028). I build home labs, write detection rules and code my own security tools.</p>
+        <div class="meta"><span>📍 Denver, CO</span><span>🎓 MSU Denver</span><span>🛡️ 5 certifications</span></div>
         <div class="buttons">
-          <a class="btn primary" href="projects.html">View Projects</a>
-          <a class="btn" href="contact.html">Contact Me</a>
-          <a class="btn" href="https://www.linkedin.com/in/george-bull-a16432334" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn primary" href="projects.html">View my projects →</a>
+          <a class="btn" href="contact.html">Get in touch</a>
         </div>
       </div>
     </header>
 
     <section>
       <div class="stats">
-        <div class="stat"><div class="num">5</div><div class="label">Certifications</div></div>
-        <div class="stat"><div class="num">4</div><div class="label">Project repos</div></div>
-        <div class="stat"><div class="num">2028</div><div class="label">Expected graduation</div></div>
+        <div class="stat reveal"><div class="num gradient" data-count="5">5</div><div class="label">Certifications earned</div></div>
+        <div class="stat reveal"><div class="num gradient" data-count="4">4</div><div class="label">Project repos</div></div>
+        <div class="stat reveal"><div class="num gradient" data-count="9">9</div><div class="label">Projects built</div></div>
+        <div class="stat reveal"><div class="num gradient" data-count="2028" data-from="2000">2028</div><div class="label">Expected graduation</div></div>
       </div>
     </section>
 
     <section>
-      <div class="section-head">
-        <h2>🛡️ Featured Projects</h2>
-        <a href="projects.html">See all projects →</a>
+      <div class="section-head reveal">
+        <div><span class="eyebrow">// featured work</span><h2>Featured Projects</h2></div>
+        <a class="more" href="projects.html">See all projects →</a>
       </div>
       <div class="grid">
-        <div class="card">
+        <div class="card reveal">
+          <div class="card-icon">🛡️</div>
           <h3><a href="https://github.com/GwBull/Home-SOC-Lab-Wazuh" target="_blank" rel="noopener">Home SOC Lab – Wazuh</a></h3>
           <p>A home-built SOC lab where I attack a monitored Ubuntu endpoint from Kali Linux and detect each stage in Wazuh, with custom rules mapped to MITRE ATT&amp;CK.</p>
           <div class="spacer"></div>
           <div class="tags"><span class="tag">Wazuh</span><span class="tag">Kali Linux</span><span class="tag">MITRE ATT&amp;CK</span></div>
+          <a class="repo-link" href="https://github.com/GwBull/Home-SOC-Lab-Wazuh" target="_blank" rel="noopener">View on GitHub →</a>
         </div>
-        <div class="card">
+        <div class="card reveal">
+          <div class="card-icon">📡</div>
           <h3><a href="https://github.com/GwBull/Network-CLI-Toolkit" target="_blank" rel="noopener">Network CLI Toolkit</a><span class="badge">In progress</span></h3>
           <p>A command-line network toolkit in Python with a packet sniffer (scapy) and a port scanner (sockets), with a network scanner coming next.</p>
           <div class="spacer"></div>
           <div class="tags"><span class="tag">Python</span><span class="tag">scapy</span><span class="tag">Networking</span></div>
+          <a class="repo-link" href="https://github.com/GwBull/Network-CLI-Toolkit" target="_blank" rel="noopener">View on GitHub →</a>
         </div>
       </div>
     </section>
 
     <section>
-      <div class="section-head">
-        <h2>📄 Certifications</h2>
-        <a href="certifications.html">View all and verify →</a>
+      <div class="section-head reveal">
+        <div><span class="eyebrow">// credentials</span><h2>Certifications</h2></div>
+        <a class="more" href="certifications.html">View and verify →</a>
       </div>
-      <div class="tags">
-        <span class="tag">CompTIA A+</span>
-        <span class="tag">CompTIA Network+</span>
-        <span class="tag">CompTIA Security+</span>
-        <span class="tag">CompTIA CySA+</span>
-        <span class="tag">Blue Team Level 1</span>
+      <div class="tags big reveal">
+        <span class="tag">🖥️ CompTIA A+</span>
+        <span class="tag">🌐 CompTIA Network+</span>
+        <span class="tag">🔒 CompTIA Security+</span>
+        <span class="tag">📊 CompTIA CySA+</span>
+        <span class="tag">🛡️ Blue Team Level 1</span>
       </div>
     </section>
 
     <section>
-      <h2>👨‍💻 Currently Working On</h2>
-      <ul class="list">
-        <li>CompTIA Linux+</li>
-        <li>Home SOC Lab with Wazuh</li>
+      <span class="eyebrow reveal">// now</span>
+      <h2 class="reveal">Currently Working On</h2>
+      <ul class="list reveal">
+        <li>Studying for CompTIA Linux+</li>
+        <li>Expanding my Home SOC Lab with Wazuh</li>
         <li>A text-based RPG game in Python</li>
-        <li><a href="https://github.com/GwBull/Network-CLI-Toolkit" target="_blank" rel="noopener">Network CLI Toolkit</a>: adding a network scanner</li>
+        <li><span><a href="https://github.com/GwBull/Network-CLI-Toolkit" target="_blank" rel="noopener">Network CLI Toolkit</a>: adding a network scanner</span></li>
         <li>Java programming for CS 1050</li>
       </ul>
     </section>
 
     <section>
-      <h2>🧰 Tools &amp; Technologies</h2>
-      <div class="tools">
+      <span class="eyebrow reveal">// stack</span>
+      <h2 class="reveal">Tools &amp; Technologies</h2>
+      <div class="tools reveal">
         <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
         <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java">
         <img src="https://img.shields.io/badge/Wazuh-00A9E0?style=for-the-badge&logo=wazuh&logoColor=white" alt="Wazuh">
@@ -100,18 +113,29 @@
         <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git">
       </div>
     </section>
+
+    <section>
+      <div class="cta reveal">
+        <h2>Let's connect</h2>
+        <p>I'm open to internships and entry-level cybersecurity roles, and always happy to talk security.</p>
+        <div class="buttons">
+          <a class="btn primary" href="mailto:georgebull34@outlook.com">✉️ Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/george-bull-a16432334" target="_blank" rel="noopener">💼 LinkedIn</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="wrap">
+      <span>© <span class="year">2026</span> George Bull · Built with HTML &amp; CSS</span>
       <div class="links">
         <a href="mailto:georgebull34@outlook.com">georgebull34@outlook.com</a>
         <a href="https://www.linkedin.com/in/george-bull-a16432334" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/GwBull" target="_blank" rel="noopener">GitHub</a>
       </div>
-      © <span class="year">2026</span> George Bull · Hosted on GitHub Pages
     </div>
   </footer>
-  <script>document.querySelectorAll(".year").forEach(e => e.textContent = new Date().getFullYear());</script>
+  <script src="script.js"></script>
 </body>
 </html>

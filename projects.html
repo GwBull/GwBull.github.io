@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects · George Bull</title>
   <meta name="description" content="George Bull's cybersecurity and programming projects.">
+  <meta name="theme-color" content="#0a0e14">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/186520665?v=4">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <nav>
     <div class="wrap">
-      <a class="brand" href="index.html">George Bull</a>
+      <a class="brand" href="index.html">george<span>.bull</span></a>
       <a href="index.html">Home</a>
       <a class="active" href="projects.html">Projects</a>
       <a href="certifications.html">Certifications</a>
@@ -20,22 +22,25 @@
   </nav>
 
   <main class="wrap">
-    <header class="page-head">
+    <header class="page-head reveal">
+      <span class="eyebrow">// ls ~/projects</span>
       <h1>Projects</h1>
       <p>Cybersecurity labs and programming projects I've built while studying. Every project links to its code on GitHub.</p>
     </header>
 
     <section>
-      <h2>🛡️ Cybersecurity Projects</h2>
+      <h2 class="reveal">🛡️ Cybersecurity</h2>
       <div class="grid">
-        <div class="card">
+        <div class="card reveal">
+          <div class="card-icon">🛡️</div>
           <h3><a href="https://github.com/GwBull/Home-SOC-Lab-Wazuh" target="_blank" rel="noopener">Home SOC Lab – Wazuh</a></h3>
           <p>A home-built Security Operations Center lab for detection engineering, log analysis and threat hunting. I simulate an attack from Kali Linux against a monitored Ubuntu endpoint (SSH brute force, compromise, reconnaissance, persistence and log tampering) and detect each stage in Wazuh, with custom detection rules mapped to MITRE ATT&amp;CK.</p>
           <div class="spacer"></div>
           <div class="tags"><span class="tag">Wazuh</span><span class="tag">Kali Linux</span><span class="tag">Ubuntu</span><span class="tag">MITRE ATT&amp;CK</span></div>
           <a class="repo-link" href="https://github.com/GwBull/Home-SOC-Lab-Wazuh" target="_blank" rel="noopener">View on GitHub →</a>
         </div>
-        <div class="card">
+        <div class="card reveal">
+          <div class="card-icon">📡</div>
           <h3><a href="https://github.com/GwBull/Network-CLI-Toolkit" target="_blank" rel="noopener">Network CLI Toolkit</a><span class="badge">In progress</span></h3>
           <p>A command-line network toolkit in Python. A menu lets you pick a tool, run it and return to the menu when it's done.</p>
           <ul class="tools-list">
@@ -51,9 +56,10 @@
     </section>
 
     <section>
-      <h2>🐍 Programming Projects</h2>
+      <h2 class="reveal">🐍 Programming</h2>
       <div class="grid">
-        <div class="card">
+        <div class="card reveal">
+          <div class="card-icon">🐍</div>
           <h3><a href="https://github.com/GwBull/Personal-Python-Projects-" target="_blank" rel="noopener">Personal Python Projects</a></h3>
           <p>My Python projects as I learn to code, from command-line games to working with APIs:</p>
           <ul>
@@ -69,7 +75,8 @@
           <div class="tags"><span class="tag">Python</span><span class="tag">OOP</span><span class="tag">APIs</span></div>
           <a class="repo-link" href="https://github.com/GwBull/Personal-Python-Projects-" target="_blank" rel="noopener">View on GitHub →</a>
         </div>
-        <div class="card">
+        <div class="card reveal">
+          <div class="card-icon">☕</div>
           <h3><a href="https://github.com/GwBull/CS-1050-Java-Repos" target="_blank" rel="noopener">CS 1050 Java Repository</a></h3>
           <p>My assignments and programs from CS 1050 (Java).</p>
           <div class="spacer"></div>
@@ -78,18 +85,29 @@
         </div>
       </div>
     </section>
+
+    <section>
+      <div class="cta reveal">
+        <h2>Want to see more?</h2>
+        <p>Everything I build lives on GitHub. Follow along or reach out about any project.</p>
+        <div class="buttons">
+          <a class="btn primary" href="https://github.com/GwBull" target="_blank" rel="noopener">GitHub profile →</a>
+          <a class="btn" href="contact.html">Contact me</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="wrap">
+      <span>© <span class="year">2026</span> George Bull · Built with HTML &amp; CSS</span>
       <div class="links">
         <a href="mailto:georgebull34@outlook.com">georgebull34@outlook.com</a>
         <a href="https://www.linkedin.com/in/george-bull-a16432334" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/GwBull" target="_blank" rel="noopener">GitHub</a>
       </div>
-      © <span class="year">2026</span> George Bull · Hosted on GitHub Pages
     </div>
   </footer>
-  <script>document.querySelectorAll(".year").forEach(e => e.textContent = new Date().getFullYear());</script>
+  <script src="script.js"></script>
 </body>
 </html>

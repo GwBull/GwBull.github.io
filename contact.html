@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact · George Bull</title>
   <meta name="description" content="Get in touch with George Bull by email or LinkedIn.">
+  <meta name="theme-color" content="#0a0e14">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/186520665?v=4">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <nav>
     <div class="wrap">
-      <a class="brand" href="index.html">George Bull</a>
+      <a class="brand" href="index.html">george<span>.bull</span></a>
       <a href="index.html">Home</a>
       <a href="projects.html">Projects</a>
       <a href="certifications.html">Certifications</a>
@@ -20,44 +22,45 @@
   </nav>
 
   <main class="wrap">
-    <header class="page-head">
+    <header class="page-head reveal">
+      <span class="eyebrow">// say hello</span>
       <h1>Contact</h1>
       <p>I'm open to internships, entry-level cybersecurity roles and connecting with people in the field. The best way to reach me is by email.</p>
     </header>
 
     <section>
       <div class="contact-grid">
-        <div class="card contact-card">
-          <span class="icon">✉️</span>
+        <div class="card contact-card featured reveal">
+          <div class="card-icon">✉️</div>
           <h3>Email</h3>
           <span class="value">georgebull34@outlook.com</span>
           <div class="buttons">
             <a class="btn primary" href="mailto:georgebull34@outlook.com">Send an email</a>
-            <button class="btn" id="copyEmail" type="button">Copy</button>
+            <button class="btn" id="copyEmail" type="button" data-email="georgebull34@outlook.com">Copy address</button>
           </div>
           <span class="copied" id="copied"></span>
         </div>
-        <div class="card contact-card">
-          <span class="icon">💼</span>
+        <div class="card contact-card reveal">
+          <div class="card-icon">💼</div>
           <h3>LinkedIn</h3>
           <span class="value">George Bull</span>
           <div class="buttons">
-            <a class="btn" href="https://www.linkedin.com/in/george-bull-a16432334" target="_blank" rel="noopener">View profile</a>
+            <a class="btn" href="https://www.linkedin.com/in/george-bull-a16432334" target="_blank" rel="noopener">View profile →</a>
           </div>
         </div>
-        <div class="card contact-card">
-          <span class="icon">💻</span>
+        <div class="card contact-card reveal">
+          <div class="card-icon">💻</div>
           <h3>GitHub</h3>
           <span class="value">@GwBull</span>
           <div class="buttons">
-            <a class="btn" href="https://github.com/GwBull" target="_blank" rel="noopener">View profile</a>
+            <a class="btn" href="https://github.com/GwBull" target="_blank" rel="noopener">View profile →</a>
           </div>
         </div>
-        <div class="card contact-card">
-          <span class="icon">📍</span>
+        <div class="card contact-card reveal">
+          <div class="card-icon">📍</div>
           <h3>Location</h3>
           <span class="value">Denver, Colorado</span>
-          <p>Metropolitan State University of Denver</p>
+          <p style="margin-top:8px">Metropolitan State University of Denver</p>
         </div>
       </div>
     </section>
@@ -65,26 +68,14 @@
 
   <footer>
     <div class="wrap">
+      <span>© <span class="year">2026</span> George Bull · Built with HTML &amp; CSS</span>
       <div class="links">
         <a href="mailto:georgebull34@outlook.com">georgebull34@outlook.com</a>
         <a href="https://www.linkedin.com/in/george-bull-a16432334" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/GwBull" target="_blank" rel="noopener">GitHub</a>
       </div>
-      © <span class="year">2026</span> George Bull · Hosted on GitHub Pages
     </div>
   </footer>
-  <script>
-    document.querySelectorAll(".year").forEach(e => e.textContent = new Date().getFullYear());
-    document.getElementById("copyEmail").addEventListener("click", async () => {
-      const msg = document.getElementById("copied");
-      try {
-        await navigator.clipboard.writeText("georgebull34@outlook.com");
-        msg.textContent = "Copied to clipboard ✓";
-      } catch {
-        msg.textContent = "Couldn't copy. Please copy it from above.";
-      }
-      setTimeout(() => (msg.textContent = ""), 2500);
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>

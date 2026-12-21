@@ -264,8 +264,8 @@ footer .links a { color: var(--muted); }
 footer .links a:hover { color: var(--text); text-decoration: none; }
 
 /* Scroll reveal */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.in { opacity: 1; transform: none; }
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
 .grid > .reveal:nth-child(2), .certs > .reveal:nth-child(2), .contact-grid > .reveal:nth-child(2) { transition-delay: .08s; }
 .grid > .reveal:nth-child(3), .certs > .reveal:nth-child(3), .contact-grid > .reveal:nth-child(3) { transition-delay: .16s; }
 .grid > .reveal:nth-child(4), .certs > .reveal:nth-child(4), .contact-grid > .reveal:nth-child(4) { transition-delay: .24s; }
@@ -273,7 +273,7 @@ footer .links a:hover { color: var(--text); text-decoration: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
   .card, .cert, .btn, .tools img { transition: none; }
   .typed-line .caret { animation: none; }
 }
