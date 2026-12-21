@@ -72,3 +72,97 @@ if (copyBtn) {
     setTimeout(() => (msg.textContent = ""), 2500);
   });
 }
+
+// Type out the command shown above each page title (e.g. "// ls ~/projects")
+document.querySelectorAll(".eyebrow[data-type]").forEach(el => {
+  const text = el.textContent;
+  if (reduceMotion) { el.classList.add("done"); return; }
+  el.textContent = "";
+  let i = 0;
+  const tick = () => {
+    el.textContent = text.slice(0, ++i);
+    if (i < text.length) setTimeout(tick, 45);
+    else setTimeout(() => el.classList.add("done"), 1200);
+  };
+  setTimeout(tick, 250);
+});
+
+// Animated terminal on the home page
+const term = document.getElementById("terminal");
+if (term) {
+  const screen = term.querySelector(".screen");
+  // Each step: a command to type, then lines of output. Output parts are [cssClass, text].
+  const steps = [
+    { cmd: "whoami", out: [[["hi", "George Bull"], ["out", " · Cybersecurity student @ MSU Denver"]]] },
+    { cmd: "cat certifications.txt", out: [
+      [["ok", "[✓] "], ["out", "CompTIA A+"]],
+      [["ok", "[✓] "], ["out", "CompTIA Network+"]],
+      [["ok", "[✓] "], ["out", "CompTIA Security+"]],
+      [["ok", "[✓] "], ["out", "CompTIA CySA+"]],
+      [["ok", "[✓] "], ["out", "Blue Team Level 1"]],
+      [["warn", "[…] "], ["out", "CompTIA Linux+ (in progress)"]]
+    ] },
+    { cmd: "ls ~/projects", out: [[["hi", "Home-SOC-Lab-Wazuh/   Network-CLI-Toolkit/   Personal-Python-Projects/   CS-1050-Java/"]]] },
+    { cmd: "python3 network-toolkit/Main.py --port-scan 127.0.0.1", out: [
+      [["out", "Scanning 127.0.0.1..."]],
+      [["out", "Port 22   (SSH)     closed"]],
+      [["out", "Port 80   (HTTP)    closed"]],
+      [["ok", "Port 135  (Windows) OPEN"]],
+      [["out", "Port 443  (HTTPS)   closed"]],
+      [["ok", "Done!"]]
+    ] },
+    { cmd: "wazuh alerts --latest 2", out: [
+      [["red", "ALERT "], ["out", "SSH brute force attempt detected  [MITRE T1110]"]],
+      [["red", "ALERT "], ["out", "Log tampering on monitored host   [MITRE T1070]"]]
+    ] },
+    { cmd: "echo $STATUS", out: [[["ok", "Open to internships and entry-level cybersecurity roles ✓"]]] }
+  ];
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const span = (cls, text) => { const s = document.createElement("span"); s.className = cls; s.textContent = text; return s; };
+  const prompt = () => {
+    const p = span("ps", "");
+    p.append(span("path", "george@soc-lab:~"), "$ ");
+    return p;
+  };
+  let runId = 0;
+
+  async function run() {
+    const id = ++runId;
+    screen.textContent = "";
+    for (const step of steps) {
+      const line = span("line", "");
+      const cmd = span("cmd", "");
+      const cursor = span("cursor", "");
+      line.append(prompt(), cmd, cursor);
+      screen.append(line);
+      if (!reduceMotion) await sleep(400);
+      for (const ch of step.cmd) {
+        if (id !== runId) return;
+        cmd.textContent += ch;
+        if (!reduceMotion) await sleep(28 + Math.random() * 45);
+      }
+      cursor.remove();
+      if (!reduceMotion) await sleep(250);
+      for (const parts of step.out) {
+        if (id !== runId) return;
+        const out = span("line", "");
+        parts.forEach(([cls, text]) => out.append(span(cls, text)));
+        screen.append(out);
+        if (!reduceMotion) await sleep(90);
+      }
+    }
+    const end = span("line", "");
+    end.append(prompt(), span("cursor", ""));
+    screen.append(end);
+  }
+
+  term.querySelector(".replay").addEventListener("click", run);
+  if (reduceMotion || !("IntersectionObserver" in window)) run();
+  else {
+    const tio = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) { tio.disconnect(); run(); }
+    }, { threshold: 0.3 });
+    tio.observe(term);
+  }
+}
