@@ -6,212 +6,89 @@
   <title>George Bull · Cybersecurity Portfolio</title>
   <meta name="description" content="George Bull: cybersecurity student at MSU Denver. Certifications, SOC lab and programming projects.">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/186520665?v=4">
-  <style>
-    :root {
-      --bg: #0d1117;
-      --panel: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #3fb950;
-      --link: #58a6ff;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    a { color: var(--link); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-
-    nav {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(13, 17, 23, .9);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    nav .wrap { display: flex; gap: 20px; align-items: center; height: 56px; overflow-x: auto; }
-    nav .brand { font-weight: 700; color: var(--text); margin-right: auto; white-space: nowrap; }
-    nav a { color: var(--muted); white-space: nowrap; font-size: .95rem; }
-    nav a:hover { color: var(--text); text-decoration: none; }
-
-    header { padding: 64px 0 48px; display: flex; gap: 32px; align-items: center; flex-wrap: wrap; }
-    header img { width: 140px; height: 140px; border-radius: 50%; border: 3px solid var(--accent); }
-    header h1 { margin: 0; font-size: 2.6rem; line-height: 1.2; }
-    .tagline { color: var(--accent); font-weight: 600; margin: 4px 0 12px; }
-    header p { margin: 0 0 18px; max-width: 620px; color: #c9d1d9; }
-    .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn {
-      display: inline-block; padding: 8px 16px;
-      border: 1px solid var(--border); border-radius: 8px;
-      background: var(--panel); color: var(--text); font-weight: 500;
-    }
-    .btn:hover { border-color: var(--accent); text-decoration: none; }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #0d1117; }
-
-    section { padding: 40px 0; border-top: 1px solid var(--border); }
-    h2 { margin: 0 0 20px; font-size: 1.6rem; }
-    h3 { margin: 0 0 6px; font-size: 1.1rem; }
-
-    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-    .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-      padding: 20px; transition: border-color .15s, transform .15s;
-    }
-    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .card p { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
-    .card ul { margin: 6px 0 12px; padding-left: 0; list-style: none; color: var(--muted); font-size: .95rem; columns: 2; column-gap: 16px; }
-    .card li { break-inside: avoid; margin-bottom: 4px; }
-    .card.wide { grid-column: 1 / -1; }
-
-    .certs { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
-    .cert {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-      text-align: center; padding: 22px 14px; min-height: 130px;
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; color: var(--text);
-      transition: border-color .15s, transform .15s;
-    }
-    .cert:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
-    .cert .icon { font-size: 1.8rem; }
-    .cert .issuer { color: var(--muted); font-size: .8rem; }
-    .cert .name { font-weight: 600; }
-    .cert .verify { color: var(--link); font-size: .8rem; }
-
-    .badge { display: inline-block; font-size: .72rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: rgba(210,153,34,.15); color: #d29922; border: 1px solid rgba(210,153,34,.4); vertical-align: middle; margin-left: 6px; }
-    .card .tools-list { columns: 1; }
-    .card .tools-list li { margin-bottom: 6px; }
-    .card .tools-list strong { color: var(--text); }
-    .repo-link { display: inline-block; margin-top: 12px; font-size: .9rem; font-weight: 500; }
-    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-    .tag { font-size: .78rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
-
-    .list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); padding: 0; margin: 0; list-style: none; }
-    .list li { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; }
-    .list li::before { content: "▸ "; color: var(--accent); }
-
-    .tools { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tools img { height: 28px; }
-
-    footer { padding: 40px 0 56px; border-top: 1px solid var(--border); color: var(--muted); text-align: center; font-size: .9rem; }
-    footer .buttons { justify-content: center; margin-bottom: 18px; }
-
-    @media (max-width: 600px) {
-      header { padding-top: 40px; }
-      header h1 { font-size: 2rem; }
-      .card ul { columns: 1; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <nav>
     <div class="wrap">
-      <span class="brand">George Bull</span>
-      <a href="#certifications">Certifications</a>
-      <a href="#projects">Projects</a>
-      <a href="#current">Current Work</a>
-      <a href="#tools">Tools</a>
-      <a href="#contact">Contact</a>
+      <a class="brand" href="index.html">George Bull</a>
+      <a class="active" href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="contact.html">Contact</a>
     </div>
   </nav>
 
   <main class="wrap">
-    <header>
+    <header class="hero">
       <img src="https://avatars.githubusercontent.com/u/186520665?v=4" alt="George Bull">
       <div>
         <h1>Hello, I'm George 👋</h1>
         <div class="tagline">Cybersecurity Student · Denver, CO</div>
         <p>I'm a Cybersecurity student at Metropolitan State University of Denver with a Minor in Computer Science and Computer Information Systems (expected graduation: Spring 2028). Feel free to connect with me and browse my projects!</p>
         <div class="buttons">
-          <a class="btn primary" href="https://www.linkedin.com/in/george-bull-a16432334" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn" href="https://github.com/GwBull" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn primary" href="projects.html">View Projects</a>
+          <a class="btn" href="contact.html">Contact Me</a>
+          <a class="btn" href="https://www.linkedin.com/in/george-bull-a16432334" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
     </header>
 
-    <section id="certifications">
-      <h2>📄 Certifications</h2>
-      <div class="certs">
-        <a class="cert" href="https://www.credly.com/badges/d401bc6d-7a9b-41ae-afa7-acd8f503d2d0/public_url" target="_blank" rel="noopener">
-          <span class="icon">🖥️</span><span class="issuer">CompTIA</span><span class="name">A+</span><span class="verify">Verify on Credly →</span>
-        </a>
-        <a class="cert" href="https://www.credly.com/badges/ef7c03de-a181-4a36-926a-e71890e15d4e/public_url" target="_blank" rel="noopener">
-          <span class="icon">🌐</span><span class="issuer">CompTIA</span><span class="name">Network+</span><span class="verify">Verify on Credly →</span>
-        </a>
-        <a class="cert" href="https://www.credly.com/badges/dd995f7d-f8aa-41bd-8341-933abf6a8987/public_url" target="_blank" rel="noopener">
-          <span class="icon">🔒</span><span class="issuer">CompTIA</span><span class="name">Security+</span><span class="verify">Verify on Credly →</span>
-        </a>
-        <a class="cert" href="https://www.credly.com/badges/cc015ed8-8e7c-4b73-8350-616bf7bf3432/public_url" target="_blank" rel="noopener">
-          <span class="icon">📊</span><span class="issuer">CompTIA</span><span class="name">CySA+</span><span class="verify">Verify on Credly →</span>
-        </a>
-        <a class="cert" href="https://www.credly.com/badges/2a71f3ce-bc7f-46d6-b1cf-dc499aba58fb/public_url" target="_blank" rel="noopener">
-          <span class="icon">🛡️</span><span class="issuer">Security Blue Team</span><span class="name">Blue Team Level 1</span><span class="verify">Verify on Credly →</span>
-        </a>
+    <section>
+      <div class="stats">
+        <div class="stat"><div class="num">5</div><div class="label">Certifications</div></div>
+        <div class="stat"><div class="num">4</div><div class="label">Project repos</div></div>
+        <div class="stat"><div class="num">2028</div><div class="label">Expected graduation</div></div>
       </div>
     </section>
 
-    <section id="projects">
-      <h2>🛡️ Cybersecurity Projects</h2>
+    <section>
+      <div class="section-head">
+        <h2>🛡️ Featured Projects</h2>
+        <a href="projects.html">See all projects →</a>
+      </div>
       <div class="grid">
         <div class="card">
           <h3><a href="https://github.com/GwBull/Home-SOC-Lab-Wazuh" target="_blank" rel="noopener">Home SOC Lab – Wazuh</a></h3>
-          <p>A home-built Security Operations Center lab for detection engineering, log analysis and threat hunting. I simulate an attack from Kali Linux against a monitored Ubuntu endpoint (SSH brute force, compromise, reconnaissance, persistence and log tampering) and detect each stage in Wazuh, with custom detection rules mapped to MITRE ATT&amp;CK.</p>
-          <div class="tags"><span class="tag">Wazuh</span><span class="tag">Kali Linux</span><span class="tag">Ubuntu</span><span class="tag">MITRE ATT&amp;CK</span></div>
+          <p>A home-built SOC lab where I attack a monitored Ubuntu endpoint from Kali Linux and detect each stage in Wazuh, with custom rules mapped to MITRE ATT&amp;CK.</p>
+          <div class="spacer"></div>
+          <div class="tags"><span class="tag">Wazuh</span><span class="tag">Kali Linux</span><span class="tag">MITRE ATT&amp;CK</span></div>
         </div>
         <div class="card">
           <h3><a href="https://github.com/GwBull/Network-CLI-Toolkit" target="_blank" rel="noopener">Network CLI Toolkit</a><span class="badge">In progress</span></h3>
-          <p>A command-line network toolkit in Python. A menu lets you pick a tool, run it and return to the menu when it's done.</p>
-          <ul class="tools-list">
-            <li>📡 <strong>Packet sniffer:</strong> captures live traffic with scapy and prints a one-line summary of each packet</li>
-            <li>🔍 <strong>Port scanner:</strong> checks well-known ports on a host with Python sockets and reports which are open</li>
-            <li>🗺️ <strong>Network scanner:</strong> coming next, to find the devices on a local network</li>
-          </ul>
-          <div class="tags"><span class="tag">Python</span><span class="tag">scapy</span><span class="tag">sockets</span><span class="tag">Networking</span></div>
-          <a class="repo-link" href="https://github.com/GwBull/Network-CLI-Toolkit" target="_blank" rel="noopener">View on GitHub →</a>
-        </div>
-      </div>
-
-      <h2 style="margin-top:40px">🐍 Programming Projects</h2>
-      <div class="grid">
-        <div class="card">
-          <h3><a href="https://github.com/GwBull/Personal-Python-Projects-" target="_blank" rel="noopener">Personal Python Projects</a></h3>
-          <p>My Python projects as I learn to code, from command-line games to working with APIs:</p>
-          <ul>
-            <li>🎰 Slot Machine</li>
-            <li>🔐 Caesar Cipher</li>
-            <li>🃏 Blackjack Game</li>
-            <li>☕ Coffee Machine</li>
-            <li>🧠 Quiz Game</li>
-            <li>📈 Stock News Alert</li>
-            <li>⚔️ RPG Game</li>
-          </ul>
-          <div class="tags"><span class="tag">Python</span><span class="tag">OOP</span><span class="tag">APIs</span></div>
-        </div>
-        <div class="card">
-          <h3><a href="https://github.com/GwBull/CS-1050-Java-Repos" target="_blank" rel="noopener">CS 1050 Java Repository</a></h3>
-          <p>My assignments and programs from CS 1050 (Java).</p>
-          <div class="tags"><span class="tag">Java</span></div>
+          <p>A command-line network toolkit in Python with a packet sniffer (scapy) and a port scanner (sockets), with a network scanner coming next.</p>
+          <div class="spacer"></div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">scapy</span><span class="tag">Networking</span></div>
         </div>
       </div>
     </section>
 
-    <section id="current">
+    <section>
+      <div class="section-head">
+        <h2>📄 Certifications</h2>
+        <a href="certifications.html">View all and verify →</a>
+      </div>
+      <div class="tags">
+        <span class="tag">CompTIA A+</span>
+        <span class="tag">CompTIA Network+</span>
+        <span class="tag">CompTIA Security+</span>
+        <span class="tag">CompTIA CySA+</span>
+        <span class="tag">Blue Team Level 1</span>
+      </div>
+    </section>
+
+    <section>
       <h2>👨‍💻 Currently Working On</h2>
       <ul class="list">
         <li>CompTIA Linux+</li>
         <li>Home SOC Lab with Wazuh</li>
-        <li>A text-based RPG game in Python (Project #7)</li>
+        <li>A text-based RPG game in Python</li>
         <li><a href="https://github.com/GwBull/Network-CLI-Toolkit" target="_blank" rel="noopener">Network CLI Toolkit</a>: adding a network scanner</li>
         <li>Java programming for CS 1050</li>
       </ul>
     </section>
 
-    <section id="tools">
+    <section>
       <h2>🧰 Tools &amp; Technologies</h2>
       <div class="tools">
         <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
@@ -225,16 +102,16 @@
     </section>
   </main>
 
-  <footer id="contact">
+  <footer>
     <div class="wrap">
-      <h2>🌐 Where to Find Me</h2>
-      <div class="buttons">
-        <a class="btn primary" href="https://www.linkedin.com/in/george-bull-a16432334" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/GwBull" target="_blank" rel="noopener">GitHub</a>
+      <div class="links">
+        <a href="mailto:georgebull34@outlook.com">georgebull34@outlook.com</a>
+        <a href="https://www.linkedin.com/in/george-bull-a16432334" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/GwBull" target="_blank" rel="noopener">GitHub</a>
       </div>
-      © <span id="year">2026</span> George Bull · Hosted on GitHub Pages
+      © <span class="year">2026</span> George Bull · Hosted on GitHub Pages
     </div>
   </footer>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script>document.querySelectorAll(".year").forEach(e => e.textContent = new Date().getFullYear());</script>
 </body>
 </html>

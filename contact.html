@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact · George Bull</title>
+  <meta name="description" content="Get in touch with George Bull by email or LinkedIn.">
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/186520665?v=4">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="index.html">George Bull</a>
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="certifications.html">Certifications</a>
+      <a class="active" href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="page-head">
+      <h1>Contact</h1>
+      <p>I'm open to internships, entry-level cybersecurity roles and connecting with people in the field. The best way to reach me is by email.</p>
+    </header>
+
+    <section>
+      <div class="contact-grid">
+        <div class="card contact-card">
+          <span class="icon">✉️</span>
+          <h3>Email</h3>
+          <span class="value">georgebull34@outlook.com</span>
+          <div class="buttons">
+            <a class="btn primary" href="mailto:georgebull34@outlook.com">Send an email</a>
+            <button class="btn" id="copyEmail" type="button">Copy</button>
+          </div>
+          <span class="copied" id="copied"></span>
+        </div>
+        <div class="card contact-card">
+          <span class="icon">💼</span>
+          <h3>LinkedIn</h3>
+          <span class="value">George Bull</span>
+          <div class="buttons">
+            <a class="btn" href="https://www.linkedin.com/in/george-bull-a16432334" target="_blank" rel="noopener">View profile</a>
+          </div>
+        </div>
+        <div class="card contact-card">
+          <span class="icon">💻</span>
+          <h3>GitHub</h3>
+          <span class="value">@GwBull</span>
+          <div class="buttons">
+            <a class="btn" href="https://github.com/GwBull" target="_blank" rel="noopener">View profile</a>
+          </div>
+        </div>
+        <div class="card contact-card">
+          <span class="icon">📍</span>
+          <h3>Location</h3>
+          <span class="value">Denver, Colorado</span>
+          <p>Metropolitan State University of Denver</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="links">
+        <a href="mailto:georgebull34@outlook.com">georgebull34@outlook.com</a>
+        <a href="https://www.linkedin.com/in/george-bull-a16432334" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/GwBull" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      © <span class="year">2026</span> George Bull · Hosted on GitHub Pages
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll(".year").forEach(e => e.textContent = new Date().getFullYear());
+    document.getElementById("copyEmail").addEventListener("click", async () => {
+      const msg = document.getElementById("copied");
+      try {
+        await navigator.clipboard.writeText("georgebull34@outlook.com");
+        msg.textContent = "Copied to clipboard ✓";
+      } catch {
+        msg.textContent = "Couldn't copy. Please copy it from above.";
+      }
+      setTimeout(() => (msg.textContent = ""), 2500);
+    });
+  </script>
+</body>
+</html>

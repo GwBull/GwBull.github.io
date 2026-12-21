@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects · George Bull</title>
+  <meta name="description" content="George Bull's cybersecurity and programming projects.">
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/186520665?v=4">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="index.html">George Bull</a>
+      <a href="index.html">Home</a>
+      <a class="active" href="projects.html">Projects</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="page-head">
+      <h1>Projects</h1>
+      <p>Cybersecurity labs and programming projects I've built while studying. Every project links to its code on GitHub.</p>
+    </header>
+
+    <section>
+      <h2>🛡️ Cybersecurity Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3><a href="https://github.com/GwBull/Home-SOC-Lab-Wazuh" target="_blank" rel="noopener">Home SOC Lab – Wazuh</a></h3>
+          <p>A home-built Security Operations Center lab for detection engineering, log analysis and threat hunting. I simulate an attack from Kali Linux against a monitored Ubuntu endpoint (SSH brute force, compromise, reconnaissance, persistence and log tampering) and detect each stage in Wazuh, with custom detection rules mapped to MITRE ATT&amp;CK.</p>
+          <div class="spacer"></div>
+          <div class="tags"><span class="tag">Wazuh</span><span class="tag">Kali Linux</span><span class="tag">Ubuntu</span><span class="tag">MITRE ATT&amp;CK</span></div>
+          <a class="repo-link" href="https://github.com/GwBull/Home-SOC-Lab-Wazuh" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+        <div class="card">
+          <h3><a href="https://github.com/GwBull/Network-CLI-Toolkit" target="_blank" rel="noopener">Network CLI Toolkit</a><span class="badge">In progress</span></h3>
+          <p>A command-line network toolkit in Python. A menu lets you pick a tool, run it and return to the menu when it's done.</p>
+          <ul class="tools-list">
+            <li>📡 <strong>Packet sniffer:</strong> captures live traffic with scapy and prints a one-line summary of each packet</li>
+            <li>🔍 <strong>Port scanner:</strong> checks well-known ports on a host with Python sockets and reports which are open</li>
+            <li>🗺️ <strong>Network scanner:</strong> coming next, to find the devices on a local network</li>
+          </ul>
+          <div class="spacer"></div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">scapy</span><span class="tag">sockets</span><span class="tag">Networking</span></div>
+          <a class="repo-link" href="https://github.com/GwBull/Network-CLI-Toolkit" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🐍 Programming Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3><a href="https://github.com/GwBull/Personal-Python-Projects-" target="_blank" rel="noopener">Personal Python Projects</a></h3>
+          <p>My Python projects as I learn to code, from command-line games to working with APIs:</p>
+          <ul>
+            <li>🎰 Slot Machine</li>
+            <li>🔐 Caesar Cipher</li>
+            <li>🃏 Blackjack Game</li>
+            <li>☕ Coffee Machine</li>
+            <li>🧠 Quiz Game</li>
+            <li>📈 Stock News Alert</li>
+            <li>⚔️ RPG Game</li>
+          </ul>
+          <div class="spacer"></div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">OOP</span><span class="tag">APIs</span></div>
+          <a class="repo-link" href="https://github.com/GwBull/Personal-Python-Projects-" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+        <div class="card">
+          <h3><a href="https://github.com/GwBull/CS-1050-Java-Repos" target="_blank" rel="noopener">CS 1050 Java Repository</a></h3>
+          <p>My assignments and programs from CS 1050 (Java).</p>
+          <div class="spacer"></div>
+          <div class="tags"><span class="tag">Java</span></div>
+          <a class="repo-link" href="https://github.com/GwBull/CS-1050-Java-Repos" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="links">
+        <a href="mailto:georgebull34@outlook.com">georgebull34@outlook.com</a>
+        <a href="https://www.linkedin.com/in/george-bull-a16432334" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/GwBull" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      © <span class="year">2026</span> George Bull · Hosted on GitHub Pages
+    </div>
+  </footer>
+  <script>document.querySelectorAll(".year").forEach(e => e.textContent = new Date().getFullYear());</script>
+</body>
+</html>
