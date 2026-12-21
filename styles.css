@@ -1,15 +1,15 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap");
 
 :root {
-  --bg: #172033;
-  --bg-2: #1e293b;
-  --panel: rgba(36, 50, 74, .62);
-  --panel-solid: #24324a;
+  --bg: #253350;
+  --bg-2: #2e3e5f;
+  --panel: rgba(52, 70, 104, .55);
+  --panel-solid: #34466a;
   --border: rgba(203, 213, 225, .14);
   --border-strong: rgba(203, 213, 225, .24);
   --text: #e6edf3;
   --soft: #c9d1d9;
-  --muted: #9aa8bb;
+  --muted: #aab7ca;
   --accent: #3fb950;
   --accent-2: #2dd4bf;
   --link: #58a6ff;
@@ -22,7 +22,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 45%, #141c2d 100%) fixed;
+  background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 45%, #212d47 100%) fixed;
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.65;
@@ -62,7 +62,7 @@ a:hover { text-decoration: underline; }
 /* Navigation */
 nav {
   position: sticky; top: 0; z-index: 10;
-  background: rgba(30, 41, 59, .78);
+  background: rgba(46, 62, 95, .82);
   backdrop-filter: saturate(160%) blur(12px);
   -webkit-backdrop-filter: saturate(160%) blur(12px);
   border-bottom: 1px solid var(--border);
@@ -283,7 +283,7 @@ a.cert:hover { border-color: var(--c); transform: translateY(-4px); text-decorat
 /* Animated terminal */
 .terminal {
   border-radius: 14px; overflow: hidden;
-  background: rgba(13, 20, 33, .92); border: 1px solid var(--border-strong);
+  background: rgba(22, 31, 50, .9); border: 1px solid var(--border-strong);
   box-shadow: 0 24px 60px rgba(0, 0, 0, .5), 0 0 48px -12px rgba(63, 185, 80, .35);
   font-family: var(--mono); font-size: .9rem; line-height: 1.7;
 }
